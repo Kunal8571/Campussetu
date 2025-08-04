@@ -102,7 +102,7 @@
 
                         <a href="distance-courses.html" class="dropdown-item">Distance Courses</a>
                         <a href="skill-enhancement.html" class="dropdown-item">Skill Enhancement</a>
-                        <a href="schoolling.html" class="dropdown-item">Schooling</a>
+                        <a href="schooling.html" class="dropdown-item">Schooling</a>
                     </div>
                 </div>
 
@@ -150,36 +150,58 @@
   <div class="row gx-3">
     <div class="col-6">
       <div class="form-floating">
-        <select class="form-select py-2" id="floatingSelect" aria-label="Select A Course" style="font-size: 14px;">
-          <option selected value="0">BA</option>
-          <option value="1">B.Com</option>
-          <option value="2">B.Sc</option>
-          <option value="3">B.B.A</option>
-          <option value="4">BCA</option>
-          <option value="5">MA</option>
-          <option value="6">M.Com</option>
-          <option value="7">M.Sc Math</option>
-          <option value="8">MCA</option>
-          <option value="9">B.Ed</option>
-          <option value="10">M.Ed</option>
-          <option value="11">D.Ed / JBT</option>
-          <option value="12">Special B.Ed</option>
-          <option value="13">B.Pharmacy</option>
-          <option value="14">D.Pharmacy</option>
-          <option value="15">DMLT</option>
+       <select class="form-select py-2" id="courseSelect" aria-label="" style="font-size: 14px;">
+          <option selected disable d value="">-- Select a Course --</option>
+          <option value="BA">BA</option>
+          <option value="B.Com">B.Com</option>
+          <option value="B.Sc">B.Sc</option>
+          <option value="B.B.A">B.B.A</option>
+          <option value="BCA">BCA</option>
+          <option value="MA">MA</option>
+          <option value="M.Com">M.Com</option>
+          <option value="M.Sc Math">M.Sc Math</option>
+          <option value="MCA">MCA</option>
+          <option value="B.Ed">B.Ed</option>
+          <option value="M.Ed">M.Ed</option>
+          <option value="D.Ed / JBT">D.Ed / JBT</option>
+          <option value="Special B.Ed">Special B.Ed</option>
+          <option value="B.Pharmacy">B.Pharmacy</option>
+          <option value="D.Pharmacy">D.Pharmacy</option>
+          <option value="DMLT">DMLT</option>
         </select>
-        <label for="floatingSelect" style="font-size: 13px;">Select A Course</label>
+        <label for="courseSelect" style="font-size: 13px;"></label>
       </div>
     </div>
+
     <div class="col-6">
-      <a href="Campussetu_Fees_Structure.pdf" download
-        class="btn btn-danger w-100 h-100 d-flex align-items-center justify-content-center"
-        style="font-size: 14px; padding: 10px;">
+      <a id="downloadBtn"
+         href="#"
+         class="btn btn-danger w-100 h-100 d-flex align-items-center justify-content-center disabled"
+         style="font-size: 14px; padding: 10px; pointer-events: none;">
         Download Brochure
       </a>
     </div>
   </div>
 </form>
+
+<!-- Add this JS script just before closing </body> -->
+<script>
+  const courseSelect = document.getElementById('courseSelect');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  courseSelect.addEventListener('change', function () {
+    if (courseSelect.value !== "") {
+      downloadBtn.classList.remove('disabled');
+      downloadBtn.style.pointerEvents = 'auto';
+      downloadBtn.href = "Campussetu_Fees_Structure.pdf";
+    } else {
+      downloadBtn.classList.add('disabled');
+      downloadBtn.style.pointerEvents = 'none';
+      downloadBtn.href = "#";
+    }
+  });
+</script>
+
 
       </div>
       <div class="col-lg-6" style="min-height: 400px;">
