@@ -93,9 +93,9 @@
                 <a href="index.html" class="nav-item nav-link active">Home</a>
                 <a href="about.html" class="nav-item nav-link">About</a>
                 <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Courses</a>
+                    <a href="#" id="coursesDropdownToggle" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Courses</a>
                     <div class="dropdown-menu m-0">
-                          <a href="/regular-courses" class="dropdown-item">>Regular Courses</a>
+                          <a href="/regular-courses" class="dropdown-item">Regular Courses</a>
                         <a href="distance-courses.html" class="dropdown-item">Distance Courses</a>
                         <a href="skill-enhancement.html" class="dropdown-item">Skill Enhancement</a>
                         <a href="schooling.html" class="dropdown-item">Schooling</a>
@@ -295,9 +295,11 @@
             <span class="d-inline-block text-primary" style="width: 20px;">→</span>
             <span class="ms-2">About</span>
           </a>
-          <a href="computer.html" class="text-secondary mb-2 d-flex align-items-center" style="min-width: 120px;">
-            <span class="d-inline-block text-primary" style="width: 20px;">→</span>
-            <span class="ms-2">Courses</span>
+          <a href="javascript:void(0);" onclick="openCoursesDropdown()" class="text-secondary mb-2 d-flex align-items-center" style="min-width: 120px;">
+  <span class="d-inline-block text-primary" style="width: 20px;">→</span>
+           <span class="ms-2">Courses</span>
+
+
           </a>
           <a href="contact.html" class="text-secondary d-flex align-items-center" style="min-width: 120px;">
             <span class="d-inline-block text-primary" style="width: 20px;">→</span>
@@ -491,6 +493,20 @@
     </div>
   </div>
 </div>
+<script>
+  function openCoursesDropdown() {
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Wait and then open the dropdown
+    setTimeout(() => {
+      const dropdownToggle = document.getElementById('coursesDropdownToggle');
+      if (dropdownToggle) {
+        dropdownToggle.click();
+      }
+    }, 500); // Adjust if needed
+  }
+</script>
 
 
 </body>
